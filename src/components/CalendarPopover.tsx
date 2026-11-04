@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   ChevronLeft,
   ChevronRight,
@@ -235,9 +236,9 @@ export default function CalendarPopover({
 
   if (!open) return null;
 
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-[80] pointer-events-none flex items-start justify-center px-4">
-      <div className="absolute inset-0 bg-ink-950/20 backdrop-blur-[2px] animate-fade-in pointer-events-auto" />
+      <div className="absolute inset-0 bg-ink-950/28 backdrop-blur-[3px] animate-fade-in pointer-events-auto" />
       <div
         ref={panelRef}
         className="relative z-10 mt-20 sm:mt-24 pointer-events-auto w-full max-w-4xl animate-pop-in origin-top"
@@ -245,7 +246,7 @@ export default function CalendarPopover({
         aria-modal="true"
         aria-label="Calendar and meetings"
       >
-        <div className="relative rounded-3xl glass-card border-white shadow-2xl overflow-hidden">
+        <div className="relative overflow-hidden rounded-3xl border border-white/90 bg-[#f7fbff]/96 shadow-2xl">
           <div className="absolute -top-24 -right-16 h-64 w-64 rounded-full bg-brand-gradient opacity-30 blur-3xl pointer-events-none" />
           <div className="absolute -bottom-20 -left-10 h-56 w-56 rounded-full bg-wave-3 opacity-50 blur-3xl pointer-events-none" />
 
@@ -264,7 +265,7 @@ export default function CalendarPopover({
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <div className="hidden sm:flex items-center gap-1 rounded-full bg-white/70 border border-white p-1">
+              <div className="hidden sm:flex items-center gap-1 rounded-full border border-slate-200/80 bg-white/92 p-1 shadow-sm">
                 <button
                   type="button"
                   onClick={() => setViewMonth((m) => addMonths(m, -1))}
@@ -293,7 +294,7 @@ export default function CalendarPopover({
                   <ChevronRight className="h-4 w-4" strokeWidth={2.2} />
                 </button>
               </div>
-              <div className="sm:hidden flex items-center gap-1 rounded-full bg-white/70 border border-white p-1">
+              <div className="sm:hidden flex items-center gap-1 rounded-full border border-slate-200/80 bg-white/92 p-1 shadow-sm">
                 <button
                   type="button"
                   onClick={() => setViewMonth((m) => addMonths(m, -1))}
@@ -314,7 +315,7 @@ export default function CalendarPopover({
               <button
                 type="button"
                 onClick={onClose}
-                className="h-9 w-9 inline-flex items-center justify-center rounded-full bg-white/80 border border-white text-ink-500 hover:text-ink-900 hover:bg-white transition shadow-sm"
+                className="h-9 w-9 inline-flex items-center justify-center rounded-full border border-slate-200/80 bg-white text-ink-500 shadow-sm transition hover:bg-slate-50 hover:text-ink-900"
                 aria-label="Close calendar"
               >
                 <X className="h-4.5 w-4.5" strokeWidth={2.4} />
@@ -354,7 +355,7 @@ export default function CalendarPopover({
                         "group relative aspect-square rounded-2xl flex flex-col items-center justify-start py-1.5 px-1 text-sm font-semibold transition-all duration-200 border",
                         isSelected
                           ? "bg-brand-gradient text-white border-transparent shadow-glow scale-[1.02]"
-                          : "bg-white/60 border-white/80 text-ink-700 hover:bg-white hover:-translate-y-0.5 hover:shadow-md",
+                          : "bg-white border-slate-200/75 text-ink-700 hover:bg-slate-50 hover:-translate-y-0.5 hover:shadow-md",
                         isOutside && !isSelected && "opacity-40",
                       )}
                     >
@@ -423,7 +424,7 @@ export default function CalendarPopover({
 
               <div className="mt-5 flex-1 min-h-0 overflow-hidden flex flex-col gap-3">
                 {dayMeetings.length === 0 && !draftOpen ? (
-                  <div className="flex-1 flex flex-col items-center justify-center text-center rounded-2xl border border-dashed border-ink-300/60 bg-white/40 px-6 py-10">
+                  <div className="flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-ink-300/70 bg-slate-50/95 px-6 py-10 text-center">
                     <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white border border-white shadow-sm text-ink-400 mb-3">
                       <GripVertical className="h-5 w-5" strokeWidth={2} />
                     </div>
@@ -436,7 +437,7 @@ export default function CalendarPopover({
                     <button
                       type="button"
                       onClick={openDraftForNew}
-                      className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white border border-white text-xs font-bold px-4 py-2 text-ink-800 shadow-sm hover:bg-white/90 transition"
+                      className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-white px-4 py-2 text-xs font-bold text-ink-800 shadow-sm transition hover:bg-slate-50"
                     >
                       <Plus className="h-3.5 w-3.5" strokeWidth={2.6} />
                       Add meeting
@@ -448,7 +449,7 @@ export default function CalendarPopover({
                       <div
                         key={m.id}
                         className={cn(
-                          "group relative rounded-2xl bg-white/80 border backdrop-blur-sm p-3.5 shadow-sm hover:shadow-md transition",
+                          "group relative rounded-2xl border bg-white p-3.5 shadow-sm transition hover:shadow-md",
                           editingId === m.id
                             ? "border-klystic-indigo ring-2 ring-klystic-indigo/30"
                             : "border-white",
@@ -513,7 +514,7 @@ export default function CalendarPopover({
                 )}
 
                 {draftOpen && (
-                  <div className="relative rounded-2xl bg-white/90 border border-white shadow-lg p-4 animate-fade-up">
+                  <div className="relative rounded-2xl border border-slate-200/80 bg-white p-4 shadow-lg animate-fade-up">
                     <div className="flex items-center justify-between gap-2 mb-3">
                       <div className="text-sm font-bold text-ink-900">
                         {editingId ? "Edit meeting" : "New meeting"}
@@ -542,7 +543,7 @@ export default function CalendarPopover({
                             setDraft((d) => ({ ...d, title: e.target.value }))
                           }
                           placeholder="e.g. UAT review with the team"
-                          className="w-full rounded-xl bg-white/80 border border-white/90 focus:border-klystic-indigo/60 focus:ring-2 focus:ring-klystic-indigo/20 outline-none text-sm px-3 py-2 text-ink-900 placeholder:text-ink-400"
+                          className="w-full rounded-xl border border-slate-200/85 bg-white px-3 py-2 text-sm text-ink-900 outline-none placeholder:text-ink-400 focus:border-klystic-indigo/60 focus:ring-2 focus:ring-klystic-indigo/20"
                         />
                       </label>
                       <div className="grid grid-cols-2 gap-3">
@@ -559,7 +560,7 @@ export default function CalendarPopover({
                                 startTime: e.target.value,
                               }))
                             }
-                            className="w-full rounded-xl bg-white/80 border border-white/90 focus:border-klystic-indigo/60 focus:ring-2 focus:ring-klystic-indigo/20 outline-none text-sm px-3 py-2 text-ink-900"
+                            className="w-full rounded-xl border border-slate-200/85 bg-white px-3 py-2 text-sm text-ink-900 outline-none focus:border-klystic-indigo/60 focus:ring-2 focus:ring-klystic-indigo/20"
                           />
                         </label>
                         <label className="block">
@@ -575,7 +576,7 @@ export default function CalendarPopover({
                                 endTime: e.target.value,
                               }))
                             }
-                            className="w-full rounded-xl bg-white/80 border border-white/90 focus:border-klystic-indigo/60 focus:ring-2 focus:ring-klystic-indigo/20 outline-none text-sm px-3 py-2 text-ink-900"
+                            className="w-full rounded-xl border border-slate-200/85 bg-white px-3 py-2 text-sm text-ink-900 outline-none focus:border-klystic-indigo/60 focus:ring-2 focus:ring-klystic-indigo/20"
                           />
                         </label>
                       </div>
@@ -594,7 +595,7 @@ export default function CalendarPopover({
                           }
                           rows={3}
                           placeholder="Agenda, link to the call, prep notes…"
-                          className="w-full resize-none rounded-xl bg-white/80 border border-white/90 focus:border-klystic-indigo/60 focus:ring-2 focus:ring-klystic-indigo/20 outline-none text-sm px-3 py-2 text-ink-900 placeholder:text-ink-400"
+                          className="w-full resize-none rounded-xl border border-slate-200/85 bg-white px-3 py-2 text-sm text-ink-900 outline-none placeholder:text-ink-400 focus:border-klystic-indigo/60 focus:ring-2 focus:ring-klystic-indigo/20"
                         />
                       </label>
                       <div className="flex items-center justify-end gap-2 pt-1">
@@ -634,6 +635,7 @@ export default function CalendarPopover({
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

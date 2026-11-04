@@ -1,4 +1,4 @@
-import { Globe, Mail, ClipboardList } from "lucide-react";
+import { Search, Mail, ClipboardList } from "lucide-react";
 import QuickLinkCard, { type QuickLinkData } from "./QuickLinkCard";
 
 const LINKS: QuickLinkData[] = [
@@ -6,11 +6,19 @@ const LINKS: QuickLinkData[] = [
     id: "google",
     title: "Google",
     description:
-      "Search the web, find docs, and jump straight into the Google ecosystem.",
-    href: "https://www.google.com",
-    icon: Globe,
+      "Search Google right from the homepage and open results in a new tab.",
+    href: "https://www.google.com/search",
+    hostLabel: "google.com/search",
+    icon: Search,
+    badge: "Search",
+    search: {
+      action: "https://www.google.com/search",
+      param: "q",
+      placeholder: "Search Google...",
+      buttonLabel: "Search",
+    },
     theme: {
-      accent: "focus-visible:ring-klystic-orange/40",
+      accent: "focus-visible:ring-[#EA4335]/40",
       ring: "card-ring-google",
       iconBg:
         "bg-gradient-to-br from-[#4285F4] via-[#EA4335] to-[#FBBC05]",
@@ -48,12 +56,14 @@ const LINKS: QuickLinkData[] = [
     description:
       "Head over to keplerio.com for analytics, dashboards, and project intelligence.",
     href: "https://keplerio.com",
-    iconImg: "/Keplerio-simple.png",
+    iconImg: "/Keplerio-icon.png",
     iconImgAlt: "Keplerio",
+    iconWrapClassName: "h-16 w-16 rounded-[1.35rem] bg-transparent p-0 ring-0 shadow-none",
+    iconImgClassName: "h-full w-full object-contain",
     theme: {
       accent: "focus-visible:ring-klystic-purple/40",
       ring: "card-ring-keplerio",
-      iconBg: "bg-white",
+      iconBg: "bg-transparent",
       iconText: "text-klystic-purple",
       pill: "bg-klystic-purple/10",
       pillText: "text-klystic-purple",
@@ -91,13 +101,15 @@ const UAT_LINKS: QuickLinkData[] = [
     description:
       "User Acceptance Testing for Keplerio — validate analytics, dashboards, and intelligence features before production rollout.",
     href: "https://uat-keplerio.au/",
-    iconImg: "/Keplerio-simple.png",
+    iconImg: "/Keplerio-icon.png",
     iconImgAlt: "Keplerio",
+    iconWrapClassName: "h-16 w-16 rounded-[1.35rem] bg-transparent p-0 ring-0 shadow-none",
+    iconImgClassName: "h-full w-full object-contain",
     badge: "UAT",
     theme: {
       accent: "focus-visible:ring-klystic-purple/40",
       ring: "card-ring-keplerio",
-      iconBg: "bg-white",
+      iconBg: "bg-transparent",
       iconText: "text-klystic-purple",
       pill: "bg-klystic-purple/10",
       pillText: "text-klystic-purple",
@@ -149,25 +161,94 @@ const UAT_LINKS: QuickLinkData[] = [
   },
 ];
 
+const QUOTES: string[] = [
+  "Move through the day without hopping between rigid panels.",
+  "A calm start makes the whole day easier to carry.",
+  "Small steps, taken daily, move the whole team forward.",
+  "Good work begins with knowing where to begin.",
+  "Clarity beats speed — the rest follows.",
+  "One tidy morning saves an afternoon of searching.",
+  "Progress is quiet, consistent, and closer than it looks.",
+  "Do the next right thing, then the one after that.",
+  "Strong teams are built on simple, repeatable habits.",
+  "Start where you are, use what you have, keep going.",
+  "Less scrolling, more doing.",
+  "The best systems disappear into the background.",
+  "Momentum is easier to steer than to start.",
+  "Everything important today was once something small.",
+];
+
+function quoteOfTheDay() {
+  const now = new Date();
+  const startOfYear = new Date(now.getFullYear(), 0, 0);
+  const dayOfYear = Math.floor(
+    (now.getTime() - startOfYear.getTime()) / 86_400_000,
+  );
+  return QUOTES[dayOfYear % QUOTES.length];
+}
+
 export default function QuickLinkGrid() {
+  const googleLink = LINKS.find((link) => link.id === "google");
+  const webmailLink = LINKS.find((link) => link.id === "webmail");
+  const keplerioLink = LINKS.find((link) => link.id === "keplerio");
+  const tarklenLink = LINKS.find((link) => link.id === "tarklen");
+
+  const keplerioUatLink = UAT_LINKS.find((link) => link.id === "keplerio-uat");
+  const tarklenUatLink = UAT_LINKS.find((link) => link.id === "tarklen-uat");
+  const testCasesLink = UAT_LINKS.find((link) => link.id === "testcases");
+
+  if (
+    !googleLink ||
+    !webmailLink ||
+    !keplerioLink ||
+    !tarklenLink ||
+    !keplerioUatLink ||
+    !tarklenUatLink ||
+    !testCasesLink
+  ) {
+    return null;
+  }
+
   return (
     <div className="relative z-10 w-full">
       <section className="w-full pb-14 md:pb-16">
-        <div className="container max-w-5xl">
-          <div className="mb-6 flex items-end justify-between gap-4 flex-wrap">
-            <div>
-              <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-ink-950">
-                Your quick links
-              </h2>
-              <p className="mt-1 text-sm text-ink-500">
-                Click a tile to open in a new tab.
-              </p>
+        <div className="w-full px-5 sm:px-6 md:px-10 lg:px-14 xl:px-20 2xl:px-24">
+          <div className="max-w-4xl text-left">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-klystic-indigo shadow-glow-soft">
+              Everyday Flow
             </div>
-            <div className="hidden md:flex items-center gap-1 rounded-full bg-white/70 border border-white px-1.5 py-1.5 text-xs font-semibold text-ink-500 backdrop-blur">
-              {LINKS.map((l, i) => (
+            <h2 className="mt-4 font-display text-[1.85rem] sm:text-[2.2rem] font-bold tracking-tight text-ink-950">
+              {quoteOfTheDay()}
+            </h2>
+          </div>
+
+          <div className="mt-8 flex flex-wrap items-stretch gap-5 md:mt-10 md:gap-6">
+            <div className="w-full lg:w-[calc(62%-12px)]">
+              <QuickLinkCard data={googleLink} index={0} />
+            </div>
+
+            <div className="w-full md:w-[calc(50%-12px)] lg:w-[calc(38%-12px)] lg:translate-y-10">
+              <QuickLinkCard data={webmailLink} index={1} />
+            </div>
+
+            <div className="w-full md:w-[calc(46%-12px)] lg:w-[calc(42%-12px)]">
+              <QuickLinkCard data={keplerioLink} index={2} />
+            </div>
+
+            <div className="w-full md:w-[calc(54%-12px)] lg:w-[calc(52%-12px)] lg:mt-4 lg:ml-auto">
+              <QuickLinkCard data={tarklenLink} index={3} />
+            </div>
+          </div>
+
+          <div className="mt-8 rounded-[2rem] border border-white/80 bg-white/45 px-5 py-4 text-sm text-ink-500 shadow-glow-soft backdrop-blur md:mt-10 md:flex md:items-center md:justify-between md:gap-8">
+            <p className="max-w-2xl leading-relaxed">
+              The homepage now flows in a looser sequence: search first, communication second, and product environments after that.
+            </p>
+            <div className="mt-3 flex flex-wrap items-center gap-2 md:mt-0">
+              {LINKS.map((link, i) => (
                 <span
-                  key={l.id}
-                  className="flex items-center gap-1.5 rounded-full px-2.5 py-1"
+                  key={link.id}
+                  className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1.5 text-xs font-semibold text-ink-600 ring-1 ring-white/80"
                 >
                   <span
                     className="h-1.5 w-1.5 rounded-full"
@@ -176,72 +257,71 @@ export default function QuickLinkGrid() {
                         i === 0
                           ? "#EA4335"
                           : i === 1
-                          ? "#1e90ff"
+                          ? "#0f8af5"
                           : i === 2
-                          ? "#8a2be2"
-                          : "#f97316",
+                          ? "#16a9f5"
+                          : "#22d98c",
                     }}
                   />
-                  {l.title}
+                  {link.title}
                 </span>
               ))}
             </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6">
-            {LINKS.map((link, i) => (
-              <QuickLinkCard key={link.id} data={link} index={i} />
-            ))}
           </div>
         </div>
       </section>
 
       <section className="w-full pb-20 md:pb-24">
-        <div className="container max-w-5xl">
-          <div className="mb-6 flex items-end justify-between gap-4 flex-wrap">
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/60 bg-amber-50 px-2.5 py-1 text-[11px] font-bold tracking-wider uppercase text-amber-700 ring-1 ring-white/60">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-500" />
-                Testing
+        <div className="w-full px-5 sm:px-6 md:px-10 lg:px-14 xl:px-20 2xl:px-24">
+          <div className="rounded-[2rem] border border-white/80 bg-white/55 p-5 shadow-glow-soft backdrop-blur sm:p-6 md:p-8">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#9adbc1]/60 bg-[#eefaf4] px-2.5 py-1 text-[11px] font-bold tracking-wider uppercase text-[#19845b] ring-1 ring-white/60">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#22d98c]" />
+                Testing Flow
               </div>
               <h2 className="mt-2 font-display text-xl sm:text-2xl font-bold tracking-tight text-ink-950">
                 UAT &amp; Test Cases
               </h2>
-              <p className="mt-1 text-sm text-ink-500">
-                Product staging environments and test documentation — validate releases before they ship to production.
+              <p className="mt-2 text-sm sm:text-base text-ink-500">
+                Keep staging links, validation spaces, and test execution close together so release checks feel like one path instead of separate boxes.
               </p>
             </div>
-            <div className="hidden md:flex items-center gap-1 rounded-full bg-white/70 border border-white px-1.5 py-1.5 text-xs font-semibold text-ink-500 backdrop-blur">
-              {UAT_LINKS.map((l, i) => (
+
+            <div className="mt-8 flex flex-wrap items-stretch gap-5 md:gap-6">
+              <div className="w-full md:w-[calc(48%-12px)]">
+                <QuickLinkCard data={keplerioUatLink} index={LINKS.length} />
+              </div>
+
+              <div className="w-full md:w-[calc(52%-12px)] md:translate-y-8">
+                <QuickLinkCard data={testCasesLink} index={LINKS.length + 2} />
+              </div>
+
+              <div className="w-full md:w-[calc(56%-12px)] lg:w-[calc(44%-12px)] md:-mt-2">
+                <QuickLinkCard data={tarklenUatLink} index={LINKS.length + 1} />
+              </div>
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center gap-2 text-xs font-semibold text-ink-500">
+              {UAT_LINKS.map((link, i) => (
                 <span
-                  key={l.id}
-                  className="flex items-center gap-1.5 rounded-full px-2.5 py-1"
+                  key={link.id}
+                  className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1.5 ring-1 ring-white/80"
                 >
                   <span
                     className="h-1.5 w-1.5 rounded-full"
                     style={{
                       background:
                         i === 0
-                          ? "#8a2be2"
+                          ? "#16a9f5"
                           : i === 1
-                          ? "#f97316"
-                          : "#0891b2",
+                          ? "#22d98c"
+                          : "#0f8af5",
                     }}
                   />
-                  {l.title}
+                  {link.title}
                 </span>
               ))}
             </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6">
-            {UAT_LINKS.map((link, i) => (
-              <QuickLinkCard
-                key={link.id}
-                data={link}
-                index={LINKS.length + i}
-              />
-            ))}
           </div>
         </div>
       </section>

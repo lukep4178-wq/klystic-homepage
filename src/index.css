@@ -11,8 +11,8 @@
   body,
   #root {
     min-height: 100%;
-    background-color: #fafcff;
-    color: #111733;
+    background-color: #f5f8fb;
+    color: #0c214f;
     font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -28,11 +28,11 @@
   .text-brand-gradient {
     background: linear-gradient(
       90deg,
-      #1e90ff 0%,
-      #5b5cff 30%,
-      #8a2be2 55%,
-      #ff3ea5 78%,
-      #ff8a3d 100%
+      #0b4ac5 0%,
+      #0f8af5 28%,
+      #16a9f5 56%,
+      #1fd2dd 80%,
+      #22d98c 100%
     );
     background-size: 200% 100%;
     -webkit-background-clip: text;
@@ -44,11 +44,11 @@
   .bg-brand-gradient {
     background: linear-gradient(
       135deg,
-      #1e90ff 0%,
-      #5b5cff 30%,
-      #8a2be2 55%,
-      #ff3ea5 78%,
-      #ff8a3d 100%
+      #0b4ac5 0%,
+      #0f8af5 28%,
+      #16a9f5 56%,
+      #1fd2dd 80%,
+      #22d98c 100%
     );
     background-size: 200% 200%;
     animation: shimmer 8s ease infinite;
@@ -57,17 +57,18 @@
   .bg-wave-1 {
     background: radial-gradient(
         ellipse 80% 60% at 20% 10%,
-        rgba(30, 144, 255, 0.55) 0%,
-        rgba(30, 144, 255, 0.25) 35%,
+        rgba(11, 74, 197, 0.22) 0%,
+        rgba(15, 138, 245, 0.12) 35%,
         transparent 70%
       ),
       conic-gradient(
         from 190deg at 30% 70%,
-        rgba(91, 92, 255, 0.55),
-        rgba(138, 43, 226, 0.55),
-        rgba(255, 62, 165, 0.45),
-        rgba(255, 138, 61, 0.4),
-        rgba(30, 144, 255, 0.55)
+        rgba(11, 74, 197, 0.28),
+        rgba(15, 138, 245, 0.28),
+        rgba(22, 169, 245, 0.24),
+        rgba(31, 210, 221, 0.2),
+        rgba(34, 217, 140, 0.18),
+        rgba(11, 74, 197, 0.28)
       );
     filter: blur(18px);
   }
@@ -75,11 +76,11 @@
   .bg-wave-2 {
     background: conic-gradient(
       from 210deg at 10% 90%,
-      rgba(30, 144, 255, 0.6),
-      rgba(91, 92, 255, 0.5),
-      rgba(138, 43, 226, 0.55),
-      rgba(255, 62, 165, 0.5),
-      rgba(255, 138, 61, 0.45)
+      rgba(11, 74, 197, 0.2),
+      rgba(15, 138, 245, 0.2),
+      rgba(22, 169, 245, 0.18),
+      rgba(31, 210, 221, 0.16),
+      rgba(34, 217, 140, 0.15)
     );
     filter: blur(22px);
   }
@@ -87,8 +88,9 @@
   .bg-wave-3 {
     background: radial-gradient(
       ellipse 60% 50% at 80% 80%,
-      rgba(255, 62, 165, 0.35) 0%,
-      rgba(255, 138, 61, 0.25) 40%,
+      rgba(22, 169, 245, 0.16) 0%,
+      rgba(31, 210, 221, 0.16) 40%,
+      rgba(34, 217, 140, 0.12) 65%,
       transparent 70%
     );
     filter: blur(16px);
@@ -101,7 +103,7 @@
     border: 1px solid rgba(255, 255, 255, 0.75);
     box-shadow:
       0 1px 0 rgba(255, 255, 255, 0.9) inset,
-      0 8px 28px -8px rgba(30, 144, 255, 0.18);
+      0 8px 28px -8px rgba(11, 74, 197, 0.14);
   }
 
   .card-ring-google {
@@ -118,40 +120,40 @@
   .card-ring-webmail {
     box-shadow:
       0 1px 0 rgba(255, 255, 255, 0.9) inset,
-      0 8px 28px -8px rgba(30, 144, 255, 0.3);
+      0 8px 28px -8px rgba(15, 138, 245, 0.26);
   }
   .card-ring-webmail:hover {
     box-shadow:
       0 1px 0 rgba(255, 255, 255, 0.9) inset,
-      0 30px 70px -25px rgba(30, 144, 255, 0.6);
+      0 30px 70px -25px rgba(15, 138, 245, 0.44);
   }
 
   .card-ring-keplerio {
     box-shadow:
       0 1px 0 rgba(255, 255, 255, 0.9) inset,
-      0 8px 28px -8px rgba(138, 43, 226, 0.3);
+      0 8px 28px -8px rgba(22, 169, 245, 0.24);
   }
   .card-ring-keplerio:hover {
     box-shadow:
       0 1px 0 rgba(255, 255, 255, 0.9) inset,
-      0 30px 70px -25px rgba(138, 43, 226, 0.6);
+      0 30px 70px -25px rgba(22, 169, 245, 0.4);
   }
 
   .card-ring-knoten {
     box-shadow:
       0 1px 0 rgba(255, 255, 255, 0.9) inset,
-      0 8px 28px -8px rgba(20, 199, 196, 0.3);
+      0 8px 28px -8px rgba(34, 217, 140, 0.24);
   }
   .card-ring-knoten:hover {
     box-shadow:
       0 1px 0 rgba(255, 255, 255, 0.9) inset,
-      0 30px 70px -25px rgba(20, 199, 196, 0.6);
+      0 30px 70px -25px rgba(34, 217, 140, 0.38);
   }
 
   .dot-texture {
     background-image: radial-gradient(
         circle at 1px 1px,
-        rgba(91, 92, 255, 0.14) 1px,
+        rgba(15, 138, 245, 0.12) 1px,
         transparent 0
       );
     background-size: 22px 22px;
@@ -161,7 +163,7 @@
   .dot-texture-right {
     background-image: radial-gradient(
         circle at 1px 1px,
-        rgba(255, 62, 165, 0.12) 1px,
+        rgba(31, 210, 221, 0.1) 1px,
         transparent 0
       );
     background-size: 20px 20px;

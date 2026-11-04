@@ -4,9 +4,9 @@ export default function WaveBackground() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
-      <div className="absolute inset-0 bg-gradient-to-b from-white via-[#f7faff] to-canvas" />
+      <div className="absolute inset-0 bg-gradient-to-b from-white via-[#f6f9fc] to-canvas" />
 
-      <div className="absolute -top-32 -left-40 h-[520px] w-[520px] rounded-full bg-wave-1 opacity-80 animate-float-slow" />
+      <div className="absolute -top-32 left-1/3 h-[520px] w-[520px] rounded-full bg-wave-1 opacity-80 animate-float-slow" />
       <div
         className="absolute -bottom-48 -left-32 h-[620px] w-[780px] rounded-[40%] bg-wave-2 opacity-75 animate-float"
         style={{ animationDelay: "-3s" }}
@@ -27,21 +27,21 @@ export default function WaveBackground() {
       >
         <defs>
           <linearGradient id="waveBottomA" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#1e90ff" stopOpacity="0.22" />
-            <stop offset="45%" stopColor="#5b5cff" stopOpacity="0.28" />
-            <stop offset="75%" stopColor="#8a2be2" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#ff3ea5" stopOpacity="0.18" />
+            <stop offset="0%" stopColor="#0b4ac5" stopOpacity="0.12" />
+            <stop offset="45%" stopColor="#0f8af5" stopOpacity="0.18" />
+            <stop offset="75%" stopColor="#16a9f5" stopOpacity="0.16" />
+            <stop offset="100%" stopColor="#1fd2dd" stopOpacity="0.14" />
           </linearGradient>
           <linearGradient id="waveBottomB" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#5b5cff" stopOpacity="0.18" />
-            <stop offset="40%" stopColor="#8a2be2" stopOpacity="0.24" />
-            <stop offset="75%" stopColor="#ff3ea5" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#ff8a3d" stopOpacity="0.22" />
+            <stop offset="0%" stopColor="#0f8af5" stopOpacity="0.12" />
+            <stop offset="40%" stopColor="#16a9f5" stopOpacity="0.16" />
+            <stop offset="75%" stopColor="#1fd2dd" stopOpacity="0.15" />
+            <stop offset="100%" stopColor="#22d98c" stopOpacity="0.16" />
           </linearGradient>
           <linearGradient id="waveBottomC" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#8a2be2" stopOpacity="0.16" />
-            <stop offset="50%" stopColor="#ff3ea5" stopOpacity="0.18" />
-            <stop offset="100%" stopColor="#ff8a3d" stopOpacity="0.2" />
+            <stop offset="0%" stopColor="#16a9f5" stopOpacity="0.1" />
+            <stop offset="50%" stopColor="#1fd2dd" stopOpacity="0.12" />
+            <stop offset="100%" stopColor="#22d98c" stopOpacity="0.14" />
           </linearGradient>
         </defs>
         <path
