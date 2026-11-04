@@ -56,7 +56,7 @@ const LINKS: QuickLinkData[] = [
     description:
       "Head over to keplerio.com for analytics, dashboards, and project intelligence.",
     href: "https://keplerio.com",
-    iconImg: "/Keplerio-icon.png",
+    iconImg: `${import.meta.env.BASE_URL}Keplerio-icon.png`,
     iconImgAlt: "Keplerio",
     iconWrapClassName: "h-16 w-16 rounded-[1.35rem] bg-transparent p-0 ring-0 shadow-none",
     iconImgClassName: "h-full w-full object-contain",
@@ -78,7 +78,7 @@ const LINKS: QuickLinkData[] = [
     description:
       "Project & operations, planning & coordination — all in one on tarklen.com.",
     href: "https://tarklen.com/",
-    iconImg: "/Tarklen-logo.png",
+    iconImg: `${import.meta.env.BASE_URL}Tarklen-logo.png`,
     iconImgAlt: "Tarklen",
     theme: {
       accent: "focus-visible:ring-klystic-orange/40",
@@ -101,7 +101,7 @@ const UAT_LINKS: QuickLinkData[] = [
     description:
       "User Acceptance Testing for Keplerio — validate analytics, dashboards, and intelligence features before production rollout.",
     href: "https://uat-keplerio.au/",
-    iconImg: "/Keplerio-icon.png",
+    iconImg: `${import.meta.env.BASE_URL}Keplerio-icon.png`,
     iconImgAlt: "Keplerio",
     iconWrapClassName: "h-16 w-16 rounded-[1.35rem] bg-transparent p-0 ring-0 shadow-none",
     iconImgClassName: "h-full w-full object-contain",
@@ -124,7 +124,7 @@ const UAT_LINKS: QuickLinkData[] = [
     description:
       "User Acceptance Testing for Tarklen — verify project & operations planning, coordination, and workflow updates pre-release.",
     href: "https://knotenplanner.com/",
-    iconImg: "/Tarklen-logo.png",
+    iconImg: `${import.meta.env.BASE_URL}Tarklen-logo.png`,
     iconImgAlt: "Tarklen",
     badge: "UAT",
     theme: {
