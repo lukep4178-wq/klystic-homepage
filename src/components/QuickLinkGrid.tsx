@@ -35,7 +35,7 @@ const LINKS: QuickLinkData[] = [
     title: "Webmail",
     description:
       "Check your inbox, manage conversations, and stay on top of messages.",
-    href: "https://sv51.byethost51.org:2096/cpsess2166909244/webmail/jupiter/index.html?mailclient=none",
+    href: "https://mail.klystic.com/",
     icon: Mail,
     theme: {
       accent: "focus-visible:ring-klystic-blue/40",
